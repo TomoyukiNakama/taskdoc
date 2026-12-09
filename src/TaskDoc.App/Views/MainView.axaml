@@ -9,6 +9,11 @@
              x:DataType="services:MainViewContext"
              Background="{DynamicResource WindowBackgroundColor}">
 
+    <!-- Previewer only: the running app sets the DataContext in App.OnFrameworkInitializationCompleted. -->
+    <Design.DataContext>
+        <x:Static Member="services:DesignData.MainViewContext" />
+    </Design.DataContext>
+
     <!-- Current page (ViewLocator picks the view), with dialogs and toasts on top. -->
     <Panel>
         <ContentControl Content="{Binding Shell.CurrentPage}" />
