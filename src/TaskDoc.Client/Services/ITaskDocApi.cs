@@ -1,6 +1,7 @@
 using Refit;
 using TaskDoc.Contracts.Auth;
 using TaskDoc.Contracts.Health;
+using TaskDoc.Contracts.Projects;
 using TaskDoc.Contracts.Users;
 
 namespace TaskDoc.Client.Services;
@@ -34,4 +35,12 @@ public interface ITaskDocApi
 
     [Put("/api/users/{id}/password")]
     Task SetUserPasswordAsync(long id, [Body] SetPasswordRequest request, CancellationToken cancellationToken = default);
+
+    // --- Projects ---
+
+    [Get("/api/projects")]
+    Task<ProjectDto[]> GetProjectsAsync(CancellationToken cancellationToken = default);
+
+    [Post("/api/projects")]
+    Task<ProjectDto> CreateProjectAsync([Body] CreateProjectRequest request, CancellationToken cancellationToken = default);
 }

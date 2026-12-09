@@ -30,6 +30,7 @@ partial class HomeView
         sidebar = new Panel();
         nav = new FlowLayoutPanel();
         DashboardNav = new Button();
+        ProjectsNav = new Button();
         adminHeading = new Label();
         UsersNav = new Button();
         accountHeading = new Label();
@@ -44,10 +45,16 @@ partial class HomeView
         sidebarDivider = new Panel();
         content = new Panel();
         toolTip = new ToolTip(components);
+        mainMenu = new MenuStrip();
+        ProjectMenu = new ToolStripMenuItem();
+        ProjectListMenuItem = new ToolStripMenuItem();
+        NewProjectMenuItem = new ToolStripMenuItem();
+        UserMenuLabel = new ToolStripLabel();
         sidebar.SuspendLayout();
         nav.SuspendLayout();
         footer.SuspendLayout();
         header.SuspendLayout();
+        mainMenu.SuspendLayout();
         SuspendLayout();
         //
         // sidebar
@@ -57,15 +64,16 @@ partial class HomeView
         sidebar.Controls.Add(footer);
         sidebar.Controls.Add(header);
         sidebar.Dock = DockStyle.Left;
-        sidebar.Location = new Point(0, 0);
+        sidebar.Location = new Point(0, 36);
         sidebar.Name = "sidebar";
         sidebar.Padding = new Padding(8);
-        sidebar.Size = new Size(230, 600);
+        sidebar.Size = new Size(230, 564);
         sidebar.TabIndex = 0;
         //
         // nav
         //
         nav.Controls.Add(DashboardNav);
+        nav.Controls.Add(ProjectsNav);
         nav.Controls.Add(adminHeading);
         nav.Controls.Add(UsersNav);
         nav.Controls.Add(accountHeading);
@@ -75,7 +83,7 @@ partial class HomeView
         nav.Location = new Point(8, 52);
         nav.Name = "nav";
         nav.Padding = new Padding(0, 4, 0, 0);
-        nav.Size = new Size(214, 451);
+        nav.Size = new Size(214, 415);
         nav.TabIndex = 1;
         nav.WrapContents = false;
         //
@@ -95,6 +103,23 @@ partial class HomeView
         DashboardNav.TextAlign = ContentAlignment.MiddleLeft;
         toolTip.SetToolTip(DashboardNav, "ホーム");
         DashboardNav.UseVisualStyleBackColor = false;
+        //
+        // ProjectsNav
+        //
+        ProjectsNav.AccessibleName = "プロジェクト";
+        ProjectsNav.BackColor = Color.White;
+        ProjectsNav.Cursor = Cursors.Hand;
+        ProjectsNav.FlatAppearance.BorderSize = 0;
+        ProjectsNav.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 240, 240);
+        ProjectsNav.FlatStyle = FlatStyle.Flat;
+        ProjectsNav.Margin = new Padding(0, 2, 0, 0);
+        ProjectsNav.Name = "ProjectsNav";
+        ProjectsNav.Size = new Size(214, 40);
+        ProjectsNav.TabIndex = 1;
+        ProjectsNav.Text = "📁   プロジェクト";
+        ProjectsNav.TextAlign = ContentAlignment.MiddleLeft;
+        toolTip.SetToolTip(ProjectsNav, "プロジェクト");
+        ProjectsNav.UseVisualStyleBackColor = false;
         //
         // adminHeading
         //
@@ -116,7 +141,7 @@ partial class HomeView
         UsersNav.Margin = new Padding(0, 2, 0, 0);
         UsersNav.Name = "UsersNav";
         UsersNav.Size = new Size(214, 40);
-        UsersNav.TabIndex = 1;
+        UsersNav.TabIndex = 2;
         UsersNav.Text = "👥   ユーザー管理";
         UsersNav.TextAlign = ContentAlignment.MiddleLeft;
         toolTip.SetToolTip(UsersNav, "ユーザー管理");
@@ -142,7 +167,7 @@ partial class HomeView
         ChangePasswordNav.Margin = new Padding(0, 2, 0, 0);
         ChangePasswordNav.Name = "ChangePasswordNav";
         ChangePasswordNav.Size = new Size(214, 40);
-        ChangePasswordNav.TabIndex = 2;
+        ChangePasswordNav.TabIndex = 3;
         ChangePasswordNav.Text = "🔑   パスワード変更";
         ChangePasswordNav.TextAlign = ContentAlignment.MiddleLeft;
         toolTip.SetToolTip(ChangePasswordNav, "パスワード変更");
@@ -154,7 +179,7 @@ partial class HomeView
         footer.Controls.Add(UserText);
         footer.Controls.Add(footerDivider);
         footer.Dock = DockStyle.Bottom;
-        footer.Location = new Point(8, 503);
+        footer.Location = new Point(8, 467);
         footer.Name = "footer";
         footer.Size = new Size(214, 89);
         footer.TabIndex = 2;
@@ -239,18 +264,59 @@ partial class HomeView
         //
         sidebarDivider.BackColor = Color.FromArgb(220, 220, 220);
         sidebarDivider.Dock = DockStyle.Left;
-        sidebarDivider.Location = new Point(230, 0);
+        sidebarDivider.Location = new Point(230, 36);
         sidebarDivider.Name = "sidebarDivider";
-        sidebarDivider.Size = new Size(1, 600);
+        sidebarDivider.Size = new Size(1, 564);
         sidebarDivider.TabIndex = 1;
         //
         // content
         //
         content.Dock = DockStyle.Fill;
-        content.Location = new Point(231, 0);
+        content.Location = new Point(231, 36);
         content.Name = "content";
-        content.Size = new Size(769, 600);
+        content.Size = new Size(769, 564);
         content.TabIndex = 2;
+        //
+        // mainMenu
+        //
+        mainMenu.BackColor = Color.White;
+        mainMenu.Items.AddRange(new ToolStripItem[] { ProjectMenu, UserMenuLabel });
+        mainMenu.Location = new Point(0, 0);
+        mainMenu.Name = "mainMenu";
+        mainMenu.Padding = new Padding(6, 4, 8, 4);
+        mainMenu.ShowItemToolTips = true;
+        mainMenu.Size = new Size(1000, 36);
+        mainMenu.TabIndex = 3;
+        //
+        // ProjectMenu
+        //
+        ProjectMenu.DropDownItems.AddRange(new ToolStripItem[] { ProjectListMenuItem, NewProjectMenuItem });
+        ProjectMenu.Name = "ProjectMenu";
+        ProjectMenu.Size = new Size(80, 28);
+        ProjectMenu.Text = "プロジェクト(&P)";
+        //
+        // ProjectListMenuItem
+        //
+        ProjectListMenuItem.Name = "ProjectListMenuItem";
+        ProjectListMenuItem.Size = new Size(180, 22);
+        ProjectListMenuItem.Text = "一覧(&L)";
+        ProjectListMenuItem.Click += OnProjectListClick;
+        //
+        // NewProjectMenuItem
+        //
+        NewProjectMenuItem.Name = "NewProjectMenuItem";
+        NewProjectMenuItem.ShortcutKeys = Keys.Control | Keys.N;
+        NewProjectMenuItem.Size = new Size(180, 22);
+        NewProjectMenuItem.Text = "新規作成(&N)";
+        NewProjectMenuItem.Click += OnNewProjectClick;
+        //
+        // UserMenuLabel
+        //
+        UserMenuLabel.Alignment = ToolStripItemAlignment.Right;
+        UserMenuLabel.ImageScaling = ToolStripItemImageScaling.None;
+        UserMenuLabel.Name = "UserMenuLabel";
+        UserMenuLabel.Size = new Size(60, 28);
+        UserMenuLabel.Text = "表示名";
         //
         // HomeView
         //
@@ -260,6 +326,7 @@ partial class HomeView
         Controls.Add(content);
         Controls.Add(sidebarDivider);
         Controls.Add(sidebar);
+        Controls.Add(mainMenu);
         ForeColor = Color.FromArgb(27, 27, 27);
         Name = "HomeView";
         Size = new Size(1000, 600);
@@ -268,6 +335,8 @@ partial class HomeView
         nav.PerformLayout();
         footer.ResumeLayout(false);
         header.ResumeLayout(false);
+        mainMenu.ResumeLayout(false);
+        mainMenu.PerformLayout();
         ResumeLayout(false);
         PerformLayout();
     }
@@ -277,6 +346,7 @@ partial class HomeView
     private Panel sidebar;
     private FlowLayoutPanel nav;
     private Button DashboardNav;
+    private Button ProjectsNav;
     private Label adminHeading;
     private Button UsersNav;
     private Label accountHeading;
@@ -291,4 +361,9 @@ partial class HomeView
     private Panel sidebarDivider;
     private Panel content;
     private ToolTip toolTip;
+    private MenuStrip mainMenu;
+    private ToolStripMenuItem ProjectMenu;
+    private ToolStripMenuItem ProjectListMenuItem;
+    private ToolStripMenuItem NewProjectMenuItem;
+    private ToolStripLabel UserMenuLabel;
 }

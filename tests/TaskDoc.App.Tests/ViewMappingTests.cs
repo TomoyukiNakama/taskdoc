@@ -15,14 +15,25 @@ public sealed partial class ViewMappingTests
     /// <summary>View models that are not shown through a view mapping (MainViewModel is the window's DataContext).</summary>
     private static readonly Type[] NotMapped = [typeof(MainViewModel)];
 
-    public static TheoryData<string> ViewModels() =>
+    /// <summary>
+    /// View models that only the Windows Forms app shows so far (it is being extended ahead of the other apps).
+    /// Remove a type from here when the Avalonia and WPF apps get a view for it.
+    /// </summary>
+    private static readonly Type[] WinFormsOnly = [typeof(ProjectsViewModel), typeof(ProjectEditorViewModel)];
+
+    public static TheoryData<string> ViewModels() => Names(_ => true);
+
+    /// <summary>The view models that every app must have a view for.</summary>
+    public static TheoryData<string> SharedViewModels() => Names(t => !WinFormsOnly.Contains(t));
+
+    private static TheoryData<string> Names(Func<Type, bool> include) =>
         new(typeof(ViewModelBase).Assembly.GetTypes()
-            .Where(t => t.IsSubclassOf(typeof(ViewModelBase)) && !t.IsAbstract && !NotMapped.Contains(t))
+            .Where(t => t.IsSubclassOf(typeof(ViewModelBase)) && !t.IsAbstract && !NotMapped.Contains(t) && include(t))
             .Select(t => t.Name)
             .Order());
 
     [AvaloniaTheory]
-    [MemberData(nameof(ViewModels))]
+    [MemberData(nameof(SharedViewModels))]
     public void AvaloniaViewLocator_HasAView(string viewModel)
     {
         var view = new ViewLocator().Build(CreateUninitialized(viewModel));
@@ -32,7 +43,7 @@ public sealed partial class ViewMappingTests
     }
 
     [Theory]
-    [MemberData(nameof(ViewModels))]
+    [MemberData(nameof(SharedViewModels))]
     public void WpfApp_HasADataTemplate(string viewModel)
     {
         var appXaml = File.ReadAllText(Path.GetFullPath(

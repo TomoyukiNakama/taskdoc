@@ -17,6 +17,8 @@ public static class ViewLocator
         UsersViewModel vm => new UsersView(vm),
         UserEditorViewModel vm => new UserEditorView(vm),
         ChangePasswordViewModel vm => new ChangePasswordView(vm),
+        ProjectsViewModel vm => new ProjectsView(vm),
+        ProjectEditorViewModel vm => new ProjectEditorView(vm),
         _ => throw new InvalidOperationException($"No view registered for {viewModel.GetType().Name}"),
     };
 }

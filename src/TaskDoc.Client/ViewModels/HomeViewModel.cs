@@ -12,21 +12,25 @@ namespace TaskDoc.Client.ViewModels;
 public partial class HomeViewModel : ViewModelBase
 {
     public const string DashboardRoute = "dashboard";
+    public const string ProjectsRoute = "projects";
     public const string UsersRoute = "users";
     public const string ChangePasswordRoute = "password";
 
     private readonly AuthSession _session;
     private readonly Func<DashboardViewModel> _createDashboard;
+    private readonly Func<ProjectsViewModel> _createProjects;
     private readonly Func<UsersViewModel> _createUsers;
     private readonly Func<ChangePasswordViewModel> _createChangePassword;
 
     public HomeViewModel(
         AuthSession session,
         Func<DashboardViewModel> createDashboard,
+        Func<ProjectsViewModel> createProjects,
         Func<UsersViewModel> createUsers,
         Func<ChangePasswordViewModel> createChangePassword)
     {
         _session = session;
+        _createProjects = createProjects;
         _createDashboard = createDashboard;
         _createUsers = createUsers;
         _createChangePassword = createChangePassword;
@@ -88,6 +92,26 @@ public partial class HomeViewModel : ViewModelBase
         {
             Navigate(_createChangePassword(), ChangePasswordRoute);
         }
+    }
+
+    [RelayCommand]
+    private void ShowProjects() => OpenProjects();
+
+    /// <summary>Shows the project list and opens the dialog that creates a project on top of it.</summary>
+    [RelayCommand]
+    private void NewProject() => OpenProjects().NewProjectCommand.Execute(null);
+
+    private ProjectsViewModel OpenProjects()
+    {
+        if (CurrentSection is ProjectsViewModel current)
+        {
+            return current;
+        }
+
+        var projects = _createProjects();
+        Navigate(projects, ProjectsRoute);
+        projects.LoadCommand.Execute(null);
+        return projects;
     }
 
     [RelayCommand]

@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using TaskDoc.Contracts.Auth;
 using TaskDoc.Contracts.Health;
+using TaskDoc.Contracts.Projects;
 using TaskDoc.Contracts.Users;
 
 namespace TaskDoc.Contracts;
@@ -23,4 +24,7 @@ namespace TaskDoc.Contracts;
 [JsonSerializable(typeof(UpdateUserRequest))]
 [JsonSerializable(typeof(SetPasswordRequest))]
 [JsonSerializable(typeof(ChangePasswordRequest))]
+[JsonSerializable(typeof(ProjectDto))]
+[JsonSerializable(typeof(ProjectDto[]))]
+[JsonSerializable(typeof(CreateProjectRequest))]
 public sealed partial class TaskDocJsonContext : JsonSerializerContext;

@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using TaskDoc.Api.Auth;
 using TaskDoc.Api.Data;
 using TaskDoc.Api.Endpoints;
+using TaskDoc.Api.Projects;
 using TaskDoc.Api.Users;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,6 +18,7 @@ builder.Services.AddSingleton<IDbConnectionFactory>(new SqliteConnectionFactory(
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<UserRepository>();
 builder.Services.AddSingleton<RefreshTokenRepository>();
+builder.Services.AddSingleton<ProjectRepository>();
 
 // Authentication: local users (DB password hash) and AD users (LDAP bind), both issued our own JWT.
 builder.Services.Configure<AuthOptions>(builder.Configuration.GetSection(AuthOptions.SectionName));
@@ -126,6 +128,7 @@ app.UseAuthorization();
 app.MapHealthEndpoints();
 app.MapAuthEndpoints();
 app.MapUserEndpoints();
+app.MapProjectEndpoints();
 
 await app.RunAsync();
 return 0;

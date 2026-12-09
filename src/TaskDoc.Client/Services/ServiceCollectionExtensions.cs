@@ -39,6 +39,7 @@ public static class ServiceCollectionExtensions
         AddPage<LoginViewModel>(services);
         AddPage<HomeViewModel>(services);
         AddPage<DashboardViewModel>(services);
+        AddPage<ProjectsViewModel>(services);
         AddPage<UsersViewModel>(services);
         AddPage<ChangePasswordViewModel>(services);
 

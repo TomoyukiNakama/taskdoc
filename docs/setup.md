@@ -81,6 +81,8 @@ info: TaskDoc.Api[0]
       Applied migration TaskDoc.Api.Data.Migrations.0001_Initialize.sql
 info: TaskDoc.Api[0]
       Applied migration TaskDoc.Api.Data.Migrations.0002_Users.sql
+info: TaskDoc.Api[0]
+      Applied migration TaskDoc.Api.Data.Migrations.0003_Projects_Tasks.sql
 warn: InitialAdminSeeder[0]
       Created initial admin 'admin' ...
 info: Microsoft.Hosting.Lifetime[14]
