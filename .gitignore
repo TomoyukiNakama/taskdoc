@@ -385,6 +385,9 @@ test-results/
 # Mac bundle stuff
 *.dmg
 *.app
+# "*.app" also matches the project folder src/TaskDoc.App (case-insensitively on Windows and macOS),
+# which silently ignores every new file in it. Keep the folder tracked.
+!/src/TaskDoc.App/
 
 # content below from: https://github.com/github/gitignore/blob/master/Global/macOS.gitignore
 # General
